@@ -15,7 +15,8 @@ COPY system_files /system_files
 # Fedora base image: quay.io/fedora/fedora-bootc:44
 # CentOS base images: quay.io/centos-bootc/centos-bootc:stream10
 # Workshop: https://workshop.blue-build.org/images
-FROM ghcr.io/ublue-os/bluefin
+# FROM ghcr.io/ublue-os/bluefin
+FROM quay.io/fedora/fedora-silverblue:45
 
 ### [IM]MUTABLE /opt
 ## Some bootable images, like Fedora, have /opt symlinked to /var/opt, in order to
