@@ -26,6 +26,18 @@ dnf5 install -y umbriel
 # Disable COPRs so they don't end up enabled on the final image:
 # dnf5 -y copr disable ublue-os/staging
 
+# Install RPM Fusion (Needed when using stock Silverblue)
+dnf5 install -y \
+  "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm" \
+  "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
+
+# Install any RPM Fusion packages here, e.g.:
+# dnf5 remove -y ffmpeg-free
+# dnf5 install -y ffmpeg --allowerasing
+dnf5 swap -y ffmpeg-free ffmpeg --allowerasing
+
+dnf5 clean all
+
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
