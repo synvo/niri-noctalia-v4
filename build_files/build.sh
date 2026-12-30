@@ -14,6 +14,9 @@ cp -avf "/ctx/system_files"/. /
 
 # this installs a package from fedora repos
 #dnf5 install -y tmux
+dnf5 install -y alacritty
+dnf5 install -y distrobox
+dnf5 install -y fish
 dnf5 install -y niri
 dnf5 install -y noctalia
 dnf5 install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
