@@ -20,6 +20,17 @@ dnf5 install -y fish
 dnf5 install -y niri
 dnf5 install -y noctalia
 dnf5 install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
+
+CREATED_LINKS=()
+mkdir -p /etc/pki/rpm-gpg
+for key in /usr/share/pki/rpm-gpg/RPM-GPG-KEY-terra*; do
+  target="/etc/pki/rpm-gpg/$(basename "$key")"
+  if [[ ! -e "$target" ]]; then
+    ln -s "$key" "$target"
+    CREATED_LINKS+=("$target")
+  fi
+done
+
 echo "=== terra-gpg-keys files ==="
 rpm -ql terra-gpg-keys || true
 echo "=== /etc/pki/rpm-gpg ==="
@@ -28,6 +39,11 @@ echo "=== terra repo gpgkey lines ==="
 grep -rn "gpgkey" /etc/yum.repos.d/ || true
 dnf5 install -y noctalia-greeter
 dnf5 install -y umbriel
+
+if (( ${#CREATED_LINKS[@]} )); then
+  rm -f "${CREATED_LINKS[@]}"
+  rmdir --ignore-fail-on-non-empty /etc/pki/rpm-gpg
+fi
 
 # Use a COPR Example:
 #
