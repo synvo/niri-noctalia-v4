@@ -20,6 +20,12 @@ dnf5 install -y fish
 dnf5 install -y niri
 dnf5 install -y noctalia
 dnf5 install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+echo "=== terra-gpg-keys files ==="
+rpm -ql terra-gpg-keys || true
+echo "=== /etc/pki/rpm-gpg ==="
+ls -la /etc/pki/rpm-gpg/ || true
+echo "=== terra repo gpgkey lines ==="
+grep -rn "gpgkey" /etc/yum.repos.d/ || true
 #dnf5 install -y noctalia-greeter
 #dnf5 install -y umbriel
 
