@@ -13,7 +13,6 @@ cp -avf "/ctx/system_files"/. /
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
 # this installs a package from fedora repos
-#dnf5 install -y tmux
 dnf5 install -y alacritty
 dnf5 install -y distrobox
 dnf5 install -y fish
@@ -36,8 +35,6 @@ dnf5 install -y \
   "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
 
 # Install any RPM Fusion packages here, e.g.:
-# dnf5 remove -y ffmpeg-free
-# dnf5 install -y ffmpeg --allowerasing
 dnf5 swap -y ffmpeg-free ffmpeg --allowerasing
 
 dnf5 clean all
