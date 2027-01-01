@@ -19,7 +19,8 @@ dnf5 install -y distrobox
 dnf5 install -y fish
 dnf5 install -y niri
 dnf5 install -y noctalia
-dnf5 install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
+#dnf5 install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
+dnf5 install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 
 CREATED_LINKS=()
 mkdir -p /etc/pki/rpm-gpg
